@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Reservas - Sistema de Encomendas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Para estatísticas -->
+    <style>
+      * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  background: #f5f6fa;
+}
+
+/* TOPO */
+.topbar {
+  position: fixed;
+  width: 100%;
+  height: 60px;
+  background: #6a1b9a;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  z-index: 1000;
+}
+
+.menu-btn {
+  font-size: 26px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  margin-right: 15px;
+}
+
+/* SIDEBAR */
+#sidebar {
+  width: 240px;
+  background: #4a148c;
+  color: white;
+  height: 100vh;
+  padding: 80px 15px;
+  position: fixed;
+  transition: 0.3s;
+}
+
+#sidebar h2 {
+  margin-bottom: 20px;
+}
+
+#sidebar a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 10px 0;
+}
+
+/* CONTEÚDO */
+#content {
+  margin-left: 240px;
+  padding: 90px 20px;
+  width: 100%;
+}
+
+.produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.img-box {
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.categoria {
+  font-size: 13px;
+  color: #666;
+}
+
+.preco {
+  font-weight: bold;
+  margin: 8px 0;
+  color: #4a148c;
+}
+
+.acoes {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.icon-btn {
+  flex: 1;
+  padding: 6px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.like {
+  background: #fce4ec;
+}
+
+.comment {
+  background: #e3f2fd;
+}
+
+.buy {
+  background: #43a047;
+  color: white;
+}
+
+.preco {
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.btn {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.encomendar {
+  background: #43a047;
+  color: white;
+}
+
+.reservar {
+  background: #fb8c00;
+  color: white;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  #sidebar {
+    transform: translateX(-100%);
+  }
+
+  #sidebar.active {
+    transform: translateX(0);
+  }
+
+  #content {
+    margin-left: 0;
+  }
+}
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <h1>Reservas</h1>
+</header>
+
+<aside id="sidebar">
+  <h2>Menu</h2>
+  <a href="#">🏠 Início</a>
+  <a href="#">📦 Produtos</a>
+  <a href="#">🛒 Encomendas</a>
+  <a href="#">📅 Reservas</a>
+  <a href="#">👤 Minha Conta</a>
+  <a href="#">🚪 Sair</a>
+</aside>
+
+<main id="content">
+  <h2>Compras Frequentes</h2>
+  <div class="frequentes">
+    <div class="card">
+      <h3>Bolo de Chocolate</h3>
+      <p>Última compra: 20/12/2025</p>
+      <p>Total comprado: 5 unidades</p>
+      <button class="btn encomendar">Encomendar Novamente</button>
+      <button class="btn buscar">Ir Buscar na Loja</button>
+    </div>
+
+    <div class="card">
+      <h3>Perfume Floral</h3>
+      <p>Última compra: 15/12/2025</p>
+      <p>Total comprado: 2 unidades</p>
+      <button class="btn encomendar">Encomendar Novamente</button>
+      <button class="btn buscar">Ir Buscar na Loja</button>
+    </div>
+  </div>
+
+  <h2>Estatísticas de Consumo</h2>
+  <canvas id="estatisticas" width="400" height="200"></canvas>
+
+  <h2>Histórico de Compras</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Produto</th>
+        <th>Data</th>
+        <th>Quantidade</th>
+        <th>Valor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bolo de Chocolate</td>
+        <td>20/12/2025</td>
+        <td>2</td>
+        <td>17.000 Kz</td>
+      </tr>
+      <tr>
+        <td>Doce de Morango</td>
+        <td>18/12/2025</td>
+        <td>5</td>
+        <td>10.000 Kz</td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+
+<script src="script.js"></script>
+<script>
+  const ctx = document.getElementById('estatisticas').getContext('2d');
+  const estatisticasChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Bolos', 'Doces', 'Perfumes'],
+      datasets: [{
+        label: 'Quantidade Comprada',
+        data: [5, 10, 2],
+        backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56']
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          display: false
+        }
+      }
+    }
+  });
+</script>
+</body>
+</html>

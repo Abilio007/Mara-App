@@ -1,0 +1,50 @@
+/* ISOLAMENTO TOTAL */
+.custom-pagination-wrapper {
+    all: initial;
+    display: block;
+    margin-top: 20px;
+    font-family: Arial, sans-serif;
+}
+
+/* CONTAINER */
+.custom-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+/* BOTÕES */
+.custom-pagination .cp-btn {
+    all: unset;
+    min-width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    border: 1px solid #6a1b9a;
+    color: #6a1b9a;
+    background: #ffffff;
+    transition: all 0.2s ease;
+}
+
+/* HOVER */
+.custom-pagination .cp-btn:hover {
+    background: #6a1b9a;
+    color: #ffffff;
+}
+
+/* ATIVO */
+.custom-pagination .cp-btn.active {
+    background: #6a1b9a;
+    color: #ffffff;
+    cursor: default;
+}
+
+/* DESATIVADO */
+.custom-pagination .cp-btn.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}

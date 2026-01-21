@@ -1,0 +1,209 @@
+
+/* BOTÃO NOVA ENCOMENDA */
+.new-order {
+    background: #6a1b9a;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.new-order:hover {
+    background: #7b1fa2;
+}
+
+/* FILTROS */
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.filters button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    background: #ddd;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.filters button.active, .filters button:hover {
+    background: #6a1b9a;
+    color: #fff;
+}
+
+/* TABELA DE PEDIDOS */
+.table-box {
+    background: #fff;
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+thead {
+    background: #eee;
+}
+th, td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+.status {
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    color: #fff;
+    display: inline-block;
+}
+.recebido {
+    background: #43a047;
+}
+.pendente {
+    background: #fb8c00;
+}
+.cancelado {
+    background: #e53935;
+}
+.actions {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.btn {
+    padding: 6px 10px;
+    font-size: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #fff;
+    transition: 0.3s;
+}
+.ver {
+    background: #1e88e5;
+}
+.ver:hover {
+    background: #1565c0;
+}
+.confirmar {
+    background: #43a047;
+}
+.confirmar:hover {
+    background: #2e7d32;
+}
+.cancelar {
+    background: #e53935;
+}
+.cancelar:hover {
+    background: #c62828;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+}
+.modal-content {
+    background: #fff;
+    width: 90%;
+    max-width: 750px;
+    margin: 50px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    position: relative;
+}
+.modal h2 {
+    margin-bottom: 20px;
+    color: #6a1b9a;
+    text-align: center;
+    font-size: 22px;
+}
+.close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    cursor: pointer;
+    color: #e53935;
+    font-size: 20px;
+}
+#itemsTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+#itemsTable th, #itemsTable td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+    font-size: 13px;
+}
+#itemsTable select, #itemsTable input {
+    width: 90%;
+    padding: 6px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+.add-item {
+    background: #6a1b9a;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.add-item:hover {
+    background: #7b1fa2;
+}
+.remove {
+    background: #e53935;
+    color: white;
+    border: none;
+    padding: 5px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.remove:hover {
+    background: #c62828;
+}
+.submit {
+    background: #43a047;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+.submit:hover {
+    background: #2e7d32;
+}
+.total-box {
+    text-align: right;
+    font-weight: bold;
+    font-size: 16px;
+    margin-top: 10px;
+    color: #444;
+}

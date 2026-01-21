@@ -1,0 +1,93 @@
+
+
+.produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.img-box {
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.categoria {
+  font-size: 13px;
+  color: #666;
+}
+
+.preco {
+  font-weight: bold;
+  margin: 8px 0;
+  color: #4a148c;
+}
+
+.acoes {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.icon-btn {
+  flex: 1;
+  padding: 6px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.like {
+  background: #fce4ec;
+}
+
+.comment {
+  background: #e3f2fd;
+}
+
+.buy {
+  background: #43a047;
+  color: white;
+}
+
+.preco {
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.btn {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.encomendar {
+  background: #43a047;
+  color: white;
+}
+
+.reservar {
+  background: #fb8c00;
+  color: white;
+}
